@@ -1,0 +1,130 @@
+import random
+import time
+
+
+class FarEasToneClerk:
+  """遠傳門市人員類別"""
+
+  def __init__(self, name):
+    self.name = name
+    self.energy = 100  # 體力值
+    self.patience = 100  # 耐心值
+    self.kpi_score = 0  # 今日業績積分 (新辦/攜碼/續約/加值)
+    self.shift_active = True
+
+  def print_status(self):
+    print(
+        f"  [狀態] 體力: {self.energy} | 耐心: {self.patience} | 今日業績積分:"
+        f" {self.kpi_score}\n"
+    )
+
+  def morning_routine(self):
+    print(f"☀️ 10:30 - {self.name} 準時抵達遠傳門市，換上制服，開啟微笑模式。")
+    print("   -> 開啟 POS 機、檢查展示機電量、點收零用金、參加早會精神喊話。")
+    print("   -> 店長：「今天多推一下 friDay影音 跟 行動裝置險，大家加油！」")
+    self.print_status()
+
+  def handle_customer(self, customer_type):
+    print(f"🔔 【叮咚！歡迎光臨遠傳！】")
+    if customer_type == "pay_bill":
+      print("   客人：「小姐/先生，我要繳費，報號碼就好。」")
+      print(f"   {self.name}：快速辦理完畢，順口問「要不要順便幫您看一下合約？」")
+      print("   客人：「不用了謝謝。」(轉身離開)")
+      self.energy -= 5
+
+    elif customer_type == "elderly_help":
+      print("   長輩：「我的 LINE 突然不能傳訊息，螢幕還跳出奇怪的東西！」")
+      print(
+          f"   {self.name}：溫柔安撫 -> 發現只是關掉行動數據 + 幫他關掉 50"
+          " 個背景分頁。"
+      )
+      print("   長輩：「你真厲害！下次手機有問題再來找你！」(獲得成就感，但沒業績)")
+      self.energy -= 10
+      self.patience -= 5
+
+    elif customer_type == "want_free_iphone":
+      print(
+          "   客人：「我用你們家十年了，我要換最新款 iPhone，月租 499"
+          " 可以 0 元帶走嗎？」"
+      )
+      print(
+          f"   {self.name}：(深呼吸，保持微笑)「不好意思，這個資費手機需要貼錢喔，不過我幫您算一下搭配高資費..."
+          "」"
+      )
+      self.patience -= 20
+      self.energy -= 10
+
+    elif customer_type == "port_in":
+      print("   客人：「我想從別家攜碼過來，順便辦個 1399 方案。」")
+      print(
+          f"   {self.name}：(雙眼發亮✨)「太好了！我馬上幫您辦理，順便幫您加購"
+          " friDay影音 跟 手機保險更划算！」"
+      )
+      self.kpi_score += 50
+      self.energy -= 15
+      print("   🎉 業績大幅進帳！店長投以讚賞的眼神。")
+
+    elif customer_type == "screen_protector":
+      print("   客人：「我要買空機，順便幫我貼玻璃保護貼。」")
+      print(f"   {self.name}：發揮媲美外科手術的專注力，無塵貼膜一次成功！")
+      self.kpi_score += 10
+      self.energy -= 8
+
+    # 確保數值不低於 0
+    self.energy = max(0, self.energy)
+    self.patience = max(0, self.patience)
+    self.print_status()
+
+  def lunch_break(self):
+    print("🍱 13:30 - 終於輪到吃午餐了！躲在休息室滑手機，順便補血。")
+    self.energy = min(100, self.energy + 30)
+    self.patience = min(100, self.patience + 25)
+    self.print_status()
+
+  def closing_routine(self):
+    print("🌙 21:30 - 鐵門拉下一半，開始關店作業。")
+    print("   -> 結帳對帳、盤點展示機與配件、整理宣傳單、寫日報表。")
+    if self.kpi_score >= 60:
+      result = "今日業績達標！開心下班吃宵夜去～"
+    elif self.kpi_score >= 30:
+      result = "勉強過關，明天繼續努力推加值服務。"
+    else:
+      result = "業績掛蛋邊緣... 準備明天早會被店長關切。"
+    print(f"   -> 總結：{result}")
+    print(
+        f"👋 {self.name} 打卡下班！(剩餘體力: {self.energy} | 剩餘耐心:"
+        f" {self.patience})"
+    )
+
+
+def simulate_a_day():
+  clerk = FarEasToneClerk("小明")
+  clerk.morning_routine()
+
+  customers = [
+      "pay_bill",
+      "elderly_help",
+      "want_free_iphone",
+      "port_in",
+      "screen_protector",
+  ]
+
+  # 上午時段 (隨機來 3 組客人)
+  for _ in range(3):
+    clerk.handle_customer(random.choice(customers))
+    time.sleep(0.5)
+
+  # 午餐休息
+  clerk.lunch_break()
+
+  # 下午到晚上時段 (隨機來 4 組客人)
+  for _ in range(4):
+    clerk.handle_customer(random.choice(customers))
+    time.sleep(0.5)
+
+  # 打烊結帳
+  clerk.closing_routine()
+
+
+if __name__ == "__main__":
+  simulate_a_day()
